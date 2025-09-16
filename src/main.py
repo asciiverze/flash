@@ -114,7 +114,7 @@ class Terminal(cmd.Cmd):
         # if firmware_path and os.path.exists(firmware_path):
         #     println(f"Sending firmware: {firmware_path}")
         #     # TODO: Senden via ser.write() in Paketen
-        #     logger.info(f"Firmware sent: {firmware_path}")
+        #     logger.info(f"Firmware sent: {firmware_path}")s
 
         println("Flash process finished")
         logger.info("Flash process finished")
