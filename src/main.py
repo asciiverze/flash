@@ -10,7 +10,7 @@ from pathlib import Path
 from luma.core.interface.serial import i2c
 from luma.oled.device import ssd1306
 from luma.core.render import canvas
-from PIL import ImageFont
+from PIL import ImageFont, Image
 
 from appdata.banner import welcome
 from utils.logger import get_logger
@@ -19,17 +19,30 @@ from utils.colored import println
 logger = get_logger(__name__)
 
 
+
 class OLEDDisplay:
     def __init__(self, i2c_port=1, i2c_address=0x3C):
+        
+
         self.serial = i2c(port=i2c_port, address=i2c_address)
         self.device = ssd1306(self.serial, width=128, height=64)
-        self.font = ImageFont.load_default()
+
+        # Unicode-fähige TTF Font laden
+        # Nutze eine System-Schriftart oder lokale ttf
+        try:
+            self.font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 10)
+        except:
+            # Fallback
+            self.font = ImageFont.load_default()
 
     def show_text(self, text):
+        # Nicht-druckbare Zeichen entfernen
+        safe_text = ''.join(c if 32 <= ord(c) <= 126 else '?' for c in text)
+
         with canvas(self.device) as draw:
-            lines = text.split('\n')
+            lines = safe_text.split('\n')
             y = 0
-            line_height = 8
+            line_height = 12  # passt zu TrueType Font Größe
             for line in lines:
                 draw.text((0, y), line, font=self.font, fill=255)
                 y += line_height
