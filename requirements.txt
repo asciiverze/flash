@@ -1,0 +1,17 @@
+setuptools
+disutils
+wheel 
+pyinstaller
+twine 
+build
+requests
+tqdm
+pyjson
+luma.oled
+rpi.gpio
+gpiozero
+rich
+psutil
+pyserial
+pyftp
+pillow
